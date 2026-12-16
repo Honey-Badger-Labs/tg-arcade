@@ -1,1 +1,26 @@
-# tg-arcade
+# Tomorrow Gazette Arcade
+
+[Play online](https://tg-arcade.peppylace32.chatgpt.site/) · [Arcade](https://tg-arcade.peppylace32.chatgpt.site/) · [Main shelf](https://honey-badger-labs.github.io/)
+
+Serve `dist` with `python3 -m http.server 8000 --directory dist --bind 127.0.0.1`. Open [localhost](http://127.0.0.1:8000/). No dependencies or build steps. Check mobile controls and the two return links before release.
+
+The portal is a single static page. Test the eight game links, genre filters, surprise button and last-opened shortcut. Keep the main shelf entry stable when adding games.
+
+## Game directory
+
+| Play | Source repository | Suggested first contribution |
+| --- | --- | --- |
+| [Orbit Rescue](https://tg-orbit-rescue.peppylace32.chatgpt.site/) | [tg-orbit-rescue](https://github.com/Honey-Badger-Labs/tg-orbit-rescue) | Make a miss understandable |
+| [Blackout](https://tg-blackout.peppylace32.chatgpt.site/) | [tg-blackout](https://github.com/Honey-Badger-Labs/tg-blackout) | Light the clinic |
+| [Quantum Escape](https://tg-quantum-escape.peppylace32.chatgpt.site/) | [tg-quantum-escape](https://github.com/Honey-Badger-Labs/tg-quantum-escape) | Preview a mirrored move |
+| [The Council](https://tg-the-council.peppylace32.chatgpt.site/) | [tg-the-council](https://github.com/Honey-Badger-Labs/tg-the-council) | Make the pilot remember |
+| [D.O.T. Lost in Time](https://tg-dot-lost-in-time.peppylace32.chatgpt.site/) | [tg-dot-lost-in-time](https://github.com/Honey-Badger-Labs/tg-dot-lost-in-time) | Find the fern |
+| [Civilisation 3000](https://tg-civilisation-3000.peppylace32.chatgpt.site/) | [tg-civilisation-3000](https://github.com/Honey-Badger-Labs/tg-civilisation-3000) | Give Vera a memory |
+| [The Last Editor](https://tg-the-last-editor-2089.peppylace32.chatgpt.site/) | [tg-the-last-editor](https://github.com/Honey-Badger-Labs/tg-the-last-editor) | Explain the morning edition |
+| [Signal Drift](https://tg-signal-drift-2089.peppylace32.chatgpt.site/) | [tg-signal-drift](https://github.com/Honey-Badger-Labs/tg-signal-drift) | Explain a failed arrival |
+
+## Release workflow
+
+The main shelf links here once. Each game has an independent deployment and points back here and to the main shelf. A GitHub merge does not publish a Site. Check the current deployed version before editing. Coordinate through issues, state the base SHA, work in a branch and request independent review. Record tests, rollout and rollback in your PR.
+
+The five former Civilisation mini-games have their own source repositories. Edit those instead of the historical copies in V9. The Civilisation navigation change is in [PR #4](https://github.com/Honey-Badger-Labs/tg-civilisation-3000/pull/4), Signal Drift and The Last Editor each have it in PR #2. Retain the old fragment redirects and browser scores on future deployments.
