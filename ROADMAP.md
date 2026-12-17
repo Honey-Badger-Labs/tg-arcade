@@ -4,7 +4,13 @@ Make the Gazette playable. Each short game should tell a self-contained story. G
 
 ## Live
 
-Nine games. Eight hosted separately plus Star Choir at its own path in this portal. Genre filters, illustrated covers, random play and three recent distinct games stored locally with a clear control.
+Ten games. Eight hosted separately plus Star Choir and Fractal Dive at their own paths in this portal. Genre filters, illustrated covers, random play and three recent distinct games stored locally with a clear control.
+
+## Fractal Dive
+
+Turn [Psychedelic Mandelbrot](https://github.com/Honey-Badger-Labs/psychedelic-mandelbrot) into a short rescue story with a quiet place to explore afterwards. Preserve unlimited replays, optional audio and numbered lights. A wrong input costs one perfect round, never the rescue.
+
+Next, profile the 400,000× view on a midrange Android device. Move pixel calculation off the main thread if taps lag. Then prototype a Julia set route with its own melody. Run `node dive-test.cjs` and verify the mobile layout, muted play and reduced motion.
 
 ## Star Choir
 
