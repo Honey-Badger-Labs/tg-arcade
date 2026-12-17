@@ -4,11 +4,15 @@ Make the Gazette playable. Each short game should tell a self-contained story. G
 
 ## Live
 
-Eight independently hosted games, genre filters, illustrated covers, a random pick and a local last-opened link.
+Nine games. Eight hosted separately plus Star Choir at its own path in this portal. Genre filters, illustrated covers, random play and three recent distinct games stored locally with a clear control.
+
+## Star Choir
+
+Astronomy and MelodyFlow inspired a playable radio mystery. The player can read every beat visually and opt into synthesised percussion. Keep all chapters accessible and preserve the daily puzzle for everyone opening the game on the same UTC date. Best scores stay on the device.
 
 ## Proposed next task
 
-Add a recent-games list, stored locally. Keep only the three latest distinct games. Reopening one moves it to the front. Add a clear control, tolerate blocked storage and preserve keyboard navigation.
+After Duet, let players improvise on a blank eight-beat grid. Tapping any cell should add or remove a note. Keep the instrument usable muted, support keyboard toggles and return to story mode without changing personal bests.
 
 ## Later
 
