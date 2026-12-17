@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Star Choir · Tomorrow Gazette Arcade</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at top,#242046,transparent 75%),#070919;color:#f6f4ff;font:16px/1.42 system-ui;min-height:100dvh}
+header,main{max-width:1100px;margin:auto;padding:0 4%}
+header,.row,nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+header{padding-block:14px;border-bottom:1px solid #ffffff20}
+a{color:#a4ffee;text-decoration:none;font-weight:650}header a:first-child{font:20px Georgia;color:#fff2ca}
+button,select{font:inherit;color:inherit;background:#191b38;border:1px solid #55547b;border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px;touch-action:manipulation}
+button:hover,select:hover,button:focus-visible,a:focus-visible{outline:2px solid #8af5ea}
+button[aria-pressed=true],.go{color:#09192a;background:#81f3db;font-weight:bold;border-color:transparent}
+select{max-width:57%}option{background:#11152f}
+h1{font:normal clamp(38px,5vw,68px)/1 Georgia;letter-spacing:-.05em;margin:10px 0 16px}
+h2{font:normal 30px Georgia;margin:6px 0}
+small,.meta{font:600 13px/1.4 monospace;color:#9ee7e3;letter-spacing:.09em;text-transform:uppercase}
+main{padding-block:clamp(12px,4vh,48px);display:grid;grid-template-columns:1fr 1fr;gap:4%;align-items:center}
+canvas{display:block;width:100%;aspect-ratio:1.25;border-radius:44%}
+p{color:#cccde4;margin:10px 0}
+#story{border-left:2px solid #fac582;padding-left:14px;margin-top:12px}
+.panel{border:1px solid #49476c;border-radius:23px;padding:clamp(12px,2vw,23px);background:#10122ae6;box-shadow:0 20px 90px #0003}
+.track{margin:14px 0;background:#1c1f3b;padding:10px;border-radius:14px}
+.track .row{gap:5px}
+.track b{color:var(--c)}.track span{font-size:14px}
+.track button{padding:0;min-width:42px;font-size:25px;line-height:1}
+.beats{display:grid;grid-template-columns:repeat(8,1fr);flex:1;gap:3px}
+.beats i{display:grid;place-items:center;height:44px;border-radius:7px;background:#11142e;position:relative}
+.beats i:after{content:"";width:clamp(10px,2.7vw,17px);aspect-ratio:1;border:2px solid transparent;border-radius:50%}
+.beats .target:after{border-color:var(--c)}
+.beats .note:before{content:"";position:absolute;width:clamp(6px,1.6vw,10px);aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:0 0 10px var(--c)}
+.beats .now{background:#4a466b}
+.controls{display:flex;gap:7px;flex-wrap:wrap}.controls button{flex:1;padding-inline:8px}
+#notice{color:#ffe4ae;min-height:24px;margin-bottom:0}
+#ending{padding:14px 0 2px}#ending b{color:#ffd382;font-size:24px}
+#ending .row{flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:760px){main{display:block;max-width:510px}canvas{width:min(100%,32vh);margin:-15px auto -10px}h1{font-size:37px;margin:5px 0}header{padding-block:10px}.track{margin:9px 0;padding:7px}.panel{border-radius:16px}.track button{min-width:36px}.beats{gap:2px}#story{margin-top:6px}.track span{font-size:13px}.track .row{gap:4px}select{font-size:14px;padding-inline:7px}.meta{font-size:12px}}
+</style>
+<header><a href="https://honey-badger-labs.github.io/">Tomorrow Gazette</a><a href="../">Arcade</a></header>
+<main>
+<section><small>Vera’s night shift · Observatory 7</small><h1>Star Choir</h1>
+<canvas width="900" height="720" aria-label="Three planetary orbits light up in time with the drum patterns"></canvas>
+<p id="story"></p></section>
+<section class="panel">
+<nav><select aria-label="Select transmission" id="pick"></select><button id="play" aria-pressed="false">Play sound</button></nav>
+<p>Slide each row until every dot sits inside a ring. The beats wrap around.</p>
+<div id="tracks"></div>
+<div class="row"><span class="meta" id="score"></span><span id="best"></span></div>
+<div class="controls"><button id="undo">Undo</button><button id="hint">Hint</button><button id="reset">Reset</button></div>
+<p id="notice" role="status"></p>
+<div id="ending" hidden><b></b><h2></h2><p></p><div class="row"><button class="go" id="next">Next signal</button><button id="repeat">Try again</button></div></div>
+</section>
+</main>
+<script src="patterns.js"></script><script src="game.js"></script>
+</html>

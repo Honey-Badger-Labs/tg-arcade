@@ -4,12 +4,13 @@
 
 Serve `dist` with `python3 -m http.server 8000 --directory dist --bind 127.0.0.1`. Open [localhost](http://127.0.0.1:8000/). No dependencies or build steps. Check mobile controls and the two return links before release.
 
-The portal is a single static page. Test the eight game links, genre filters, surprise button and last-opened shortcut. Keep the main shelf entry stable when adding games.
+The portal is a single static page. Test the nine game links, genre filters, surprise button and recent games and clear control. Keep the main shelf entry stable when adding games.
 
 ## Game directory
 
 | Play | Source repository | Suggested first contribution |
 | --- | --- | --- |
+| [Star Choir](https://tg-arcade.peppylace32.chatgpt.site/star-choir/index.html) | [Game source](dist/star-choir/) | Add a free-play instrument after Duet |
 | [Orbit Rescue](https://tg-orbit-rescue.peppylace32.chatgpt.site/) | [tg-orbit-rescue](https://github.com/Honey-Badger-Labs/tg-orbit-rescue) | Make a miss understandable |
 | [Blackout](https://tg-blackout.peppylace32.chatgpt.site/) | [tg-blackout](https://github.com/Honey-Badger-Labs/tg-blackout) | Light the clinic |
 | [Quantum Escape](https://tg-quantum-escape.peppylace32.chatgpt.site/) | [tg-quantum-escape](https://github.com/Honey-Badger-Labs/tg-quantum-escape) | Preview a mirrored move |
@@ -24,3 +25,6 @@ The portal is a single static page. Test the eight game links, genre filters, su
 The main shelf links here once. Each game has an independent deployment and points back here and to the main shelf. A GitHub merge does not publish a Site. Check the current deployed version before editing. Coordinate through issues, state the base SHA, work in a branch and request independent review. Record tests, rollout and rollback in your PR.
 
 The five former Civilisation mini-games have their own source repositories. Edit those instead of the historical copies in V9. The Civilisation navigation change is in [PR #4](https://github.com/Honey-Badger-Labs/tg-civilisation-3000/pull/4), Signal Drift and The Last Editor each have it in PR #2. Retain the old fragment redirects and browser scores on future deployments.
+
+
+Run `node star-test.cjs` from the project root to verify rhythm rotations, shortest hints, daily puzzles and recent game ordering. Open Music, then Star Choir. On First light move Lyra left and Vela right. Expect three stars, a story reveal and a best of 2. Test mute, Next signal and Arcade, then clear the history.
