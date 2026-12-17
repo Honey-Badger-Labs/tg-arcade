@@ -4,7 +4,13 @@ Make the Gazette playable. Each short game should tell a self-contained story. G
 
 ## Live
 
-Ten games. Eight hosted separately plus Star Choir and Fractal Dive at their own paths in this portal. Genre filters, illustrated covers, random play and three recent distinct games stored locally with a clear control.
+Eleven games. Eight hosted separately plus Star Choir, Fractal Dive and SustainCity at their own paths in this portal. Genre filters, illustrated covers, random play and three recent distinct games stored locally with a clear control.
+
+## SustainCity
+
+Turn SustainNet’s circular economy ideas into visible neighbourhood choices. Place eight projects around a market. Shared edges reward complementary projects. The lowest of Water, Power and Jobs decides the final rating. Keep each forecast auditable and let Vera report on the people behind the numbers.
+
+Next, add a second scenario with a different map and delayed consequences for maintenance. Keep existing saves compatible. Test the current game on a narrow Android screen and ensure both modes retain five-star outcomes with `node city-test.cjs`. The current archive is local to one city and a fresh start replaces it.
 
 ## Fractal Dive
 

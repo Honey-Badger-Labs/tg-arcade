@@ -4,12 +4,13 @@
 
 Serve `dist` with `python3 -m http.server 8000 --directory dist --bind 127.0.0.1`. Open [localhost](http://127.0.0.1:8000/). No dependencies or build steps. Check mobile controls and the two return links before release.
 
-The portal is a single static page. Test the ten game links, genre filters, surprise button and recent games and clear control. Keep the main shelf entry stable when adding games.
+The portal is a single static page. Test the eleven game links, genre filters, surprise button and recent games and clear control. Keep the main shelf entry stable when adding games.
 
 ## Game directory
 
 | Play | Source repository | Suggested first contribution |
 | --- | --- | --- |
+| [SustainCity](https://tg-arcade.peppylace32.chatgpt.site/sustaincity/index.html) | [Game source](dist/sustaincity/) | Add a second scenario |
 | [Fractal Dive](https://tg-arcade.peppylace32.chatgpt.site/fractal-dive/index.html) | [Game source](dist/fractal-dive/) | Profile rendering on mobile |
 | [Star Choir](https://tg-arcade.peppylace32.chatgpt.site/star-choir/index.html) | [Game source](dist/star-choir/) | Add a free-play instrument after Duet |
 | [Orbit Rescue](https://tg-orbit-rescue.peppylace32.chatgpt.site/) | [tg-orbit-rescue](https://github.com/Honey-Badger-Labs/tg-orbit-rescue) | Make a miss understandable |
@@ -31,3 +32,5 @@ The five former Civilisation mini-games have their own source repositories. Edit
 Run `node star-test.cjs` from the project root to verify rhythm rotations, shortest hints, daily puzzles and recent game ordering. Open Music, then Star Choir. On First light move Lyra left and Vela right. Expect three stars, a story reveal and a best of 2. Test mute, Next signal and Arcade, then clear the history.
 
 Run `node dive-test.cjs` for the Mandelbrot scene and scoring checks. In a browser, play a signal, repeat the numbered lights, then dive. Check both sound states, Explore, Palette and the Arcade return link.
+
+Run `node city-test.cjs` to enumerate all layouts in both modes. In Chrome, check shared edges, forecast accuracy, reload, undo and the end edition. The model uses fictional game points.
