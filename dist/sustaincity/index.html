@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SustainCity · Tomorrow Gazette Arcade</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1120px,94%);background:radial-gradient(ellipse at top left,#26385b,transparent 72%),#0b1323;color:#fff4dc;font:16px/1.42 system-ui;min-height:100svh}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{padding:12px 0;border-bottom:1px solid #ffffff33}header a:first-child{font:21px Georgia;color:#fff3d4}a{color:#90efd5;text-decoration:none}
+main{display:grid;grid-template-columns:1.52fr 1fr;gap:24px;margin:24px 0;align-items:start}
+button{color:inherit;background:#1a2841;border:1px solid #445475;border-radius:12px;font:600 15px system-ui;min-height:44px;padding:9px 13px;cursor:pointer;touch-action:manipulation}
+button:hover,button:focus-visible,button[aria-pressed=true],summary:focus-visible{outline:2px solid #99f5de;outline-offset:1px}
+h1,h2,h3{font:normal 36px/1.1 Georgia;margin:8px 0}h1{font-size:46px;letter-spacing:-2px}h1 i{color:#95f4d0}h3{font-size:24px}
+p{color:#cdd9eb;margin:8px 0 14px}small{color:#9feacf;text-transform:uppercase;font:600 13px monospace;letter-spacing:.08em}
+#map{position:relative;overflow:hidden;border-radius:20px;margin:12px 0;background:#202643}svg{display:block;width:100%}
+#map button{position:absolute;border-radius:50%;transform:translate(-50%,-50%);width:44px;padding:0;border:2px solid #b7ead0;background:#13243ded;box-shadow:0 3px 9px #0006}
+#map button[aria-pressed=true],.go{background:#ffcf83;color:#191c33;border-color:transparent}
+#meters,#numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}#meters div{font-size:14px}strong{font-size:21px;float:right}
+.track{clear:both;background:#33445e;height:7px;border-radius:6px;position:relative;overflow:hidden}.track:after{content:'';position:absolute;left:60%;top:0;width:2px;height:100%;background:white}.track b{display:block;height:100%;background:#7aedd1}
+article{background:#121e32;border:1px solid #3a4764;border-radius:20px;padding:20px}#plans{display:grid;gap:7px}#plans button{display:flex;justify-content:space-between;align-items:center}#plans span{font:15px monospace;white-space:pre}
+#numbers{font-size:13px;color:#bfcee4;text-align:right;display:block;margin:10px 10px 5px}
+.go{width:100%;font-size:17px;padding:13px}nav{justify-content:start;margin:12px 0}details{margin:14px 0;color:#becfe3}summary{cursor:pointer;font-weight:600}#news{border-left:3px solid #ffcf83;padding-left:12px;margin:16px 0}
+#forecast{color:#ffe0ac;font-size:15px;margin:14px 0}#stars{color:#ffcc73;letter-spacing:3px;font-size:34px}
+.ferry{animation:sail 30s linear infinite}.rise{animation:build .65s ease-out}.fire{animation:burst 2s ease-out 4;opacity:0}.f1,.f3{animation-delay:.6s}.f2{animation-delay:1s}
+@keyframes burst{0%{transform:scale(.01);opacity:1}100%{transform:scale(1.24);opacity:0}}
+@keyframes sail{from{transform:translateX(-40px)}to{transform:translateX(730px)}}@keyframes build{from{transform:translateY(-28px);opacity:.3}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.fire{opacity:1}}
+@media(max-width:840px){main{display:block;margin:8px 0}body{max-width:560px}article{padding:13px;margin-top:12px}h1{font-size:33px}h2{font-size:26px}header{padding:7px 0}button{font-size:14px;padding:7px 9px}#map{margin:8px 0}#plans span{font-size:13px}#meters{gap:8px}#news{margin:10px 0}#year{font-size:11px}}
+</style>
+<header><a href="https://honey-badger-labs.github.io/">Tomorrow Gazette</a><a href="../">Arcade</a><button id="sound" aria-pressed="false">Sound off</button></header>
+<main><section><div class="row"><h1>Sustain<i>City</i></h1><small id="year"></small></div>
+<div id="meters"></div><div id="map"></div>
+<div id="news" aria-live="polite"></div></section>
+<article id="panel"></article></main>
+<nav><button id="undo">Undo year</button><button id="reset">New city</button><button id="hard">Hard mode</button></nav>
+<details><summary>How to play and earn stars</summary><p>Pick an empty plot, then a project. Numbers show changes in Water, Power and Jobs, including bonuses for shared edges. Every link pays once. The forecast also includes this year’s event. These are fictional game points. You can recover from negative scores.</p><p>Your lowest final measure sets your rating. Earn stars at 30, 45, 60, 70 and 80. Hard mode increases event losses. Undo costs nothing.</p><div id="guide"></div></details>
+<details><summary>Your city archive</summary><div id="archive"></div></details>
+<script src="model.js"></script><script src="city.js"></script><script src="game.js"></script></html>
