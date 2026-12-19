@@ -57,7 +57,15 @@ function draw(built=false){
  if(longEdition){
   $('#route').textContent='The Long Edition · 1 / 4 · '+(done?'Your city is ready. Take it to the newsroom below.':'Build eight projects. Your weakest service makes the front page in 2089.')
  }
- $('#news').innerHTML=last?report(last,n-1):'<small>Mayor’s brief · Bay 7</small><p>Build around the central market. Pair wetlands with food forests or solar roofs with repair yards. The white marks show your target.</p>'
+ if(!longEdition)$('#news').innerHTML=last?report(last,n-1):'<small>Mayor’s brief · Bay 7</small><p>Build around the central market. Pair wetlands with food forests or solar roofs with repair yards. The white marks show your target.</p>'
+ if(longEdition){
+  const news=$('#news')
+  const id=JSON.stringify(moves)
+  if(news.dataset.run!==id){
+   news.dataset.run=id
+   news.replaceChildren(document.createElement('gazette-studio'))
+  }
+ }
  $('#archive').innerHTML=s.reports.map(report).join('')||'Build your first project to start the archive.'
  $('#undo').disabled=!n
  $('#hard').textContent=hard?'Standard mode':'Hard mode'
