@@ -27,21 +27,21 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: Honey-Badger-Labs/tg-civilisation-3000
-          ref: 9240898fa7de72db3f5aa79b045b3c56a9dd8c29
+          ref: 8169d42a3214eeefc5cd09dfd5741f397e6c6361
           path: playtest/tg-civilisation-3000
           persist-credentials: false
           sparse-checkout: dist
       - uses: actions/checkout@v6
         with:
           repository: Honey-Badger-Labs/tg-the-last-editor
-          ref: 5b8db0d5d590b2bea651d8b86d57f5bae9d1f004
+          ref: 2d9b95b274e001db2cc38645c792386f713d8f25
           path: playtest/tg-the-last-editor
           persist-credentials: false
           sparse-checkout: dist
       - uses: actions/checkout@v6
         with:
           repository: Honey-Badger-Labs/tg-the-council
-          ref: 8b29336c2909707b28239e085ab08f573a51b603
+          ref: 94155833eed04b93ffc164a41200216ead955821
           path: playtest/tg-the-council
           persist-credentials: false
           sparse-checkout: dist

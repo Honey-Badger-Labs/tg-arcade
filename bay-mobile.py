@@ -52,6 +52,17 @@ with TemporaryDirectory() as d, sync_playwright() as pw:
     page.reload()
     assert page.evaluate('s.t===2 && !localStorage.civ3000 && !localStorage.edition89 && !localStorage["sustaincity.1"]')
     check()
+    failed=page.url
+    assert failed.endswith('3')
+    page.goto(council)
+    for vote in [0,1,2,0,1]:
+        page.locator('button.ballot').nth(vote).click()
+    page.click('a[href*="tg-civilisation-3000"]')
+    assert page.url==failed[:-1]+'0'
+    assert page.evaluate('s.t===0 && bayEffect()[1]===6')
+    check()
+    page.goto(failed)
+    assert page.evaluate('s.t===2 && bayChair===3')
     page.goto(base+'/tg-civilisation-3000/?bay=garbage')
     assert page.evaluate('s.t===0 && !bayCode')
     check()
