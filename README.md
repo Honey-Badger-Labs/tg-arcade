@@ -10,17 +10,17 @@ The portal is a single static page. Test the eleven game links, genre filters, s
 
 | Play | Source repository | Suggested first contribution |
 | --- | --- | --- |
-| [SustainCity](https://tg-arcade.peppylace32.chatgpt.site/sustaincity/index.html) | [Game source](dist/sustaincity/) | Add a second scenario |
-| [Fractal Dive](https://tg-arcade.peppylace32.chatgpt.site/fractal-dive/index.html) | [Game source](dist/fractal-dive/) | Profile rendering on mobile |
-| [Star Choir](https://tg-arcade.peppylace32.chatgpt.site/star-choir/index.html) | [Game source](dist/star-choir/) | Add a free-play instrument after Duet |
-| [Orbit Rescue](https://tg-orbit-rescue.peppylace32.chatgpt.site/) | [tg-orbit-rescue](https://github.com/Honey-Badger-Labs/tg-orbit-rescue) | Make a miss understandable |
-| [Blackout](https://tg-blackout.peppylace32.chatgpt.site/) | [tg-blackout](https://github.com/Honey-Badger-Labs/tg-blackout) | Light the clinic |
-| [Quantum Escape](https://tg-quantum-escape.peppylace32.chatgpt.site/) | [tg-quantum-escape](https://github.com/Honey-Badger-Labs/tg-quantum-escape) | Preview a mirrored move |
-| [The Council](https://tg-the-council.peppylace32.chatgpt.site/) | [tg-the-council](https://github.com/Honey-Badger-Labs/tg-the-council) | Make the pilot remember |
-| [D.O.T. Lost in Time](https://tg-dot-lost-in-time.peppylace32.chatgpt.site/) | [tg-dot-lost-in-time](https://github.com/Honey-Badger-Labs/tg-dot-lost-in-time) | Find the fern |
-| [Civilisation 3000](https://tg-civilisation-3000.peppylace32.chatgpt.site/) | [tg-civilisation-3000](https://github.com/Honey-Badger-Labs/tg-civilisation-3000) | Give Vera a memory |
-| [The Last Editor](https://tg-the-last-editor-2089.peppylace32.chatgpt.site/) | [tg-the-last-editor](https://github.com/Honey-Badger-Labs/tg-the-last-editor) | Explain the morning edition |
-| [Signal Drift](https://tg-signal-drift-2089.peppylace32.chatgpt.site/) | [tg-signal-drift](https://github.com/Honey-Badger-Labs/tg-signal-drift) | Explain a failed arrival |
+| [SustainCity](https://honey-badger-labs.github.io/tg-arcade/sustaincity/index.html) | [Game source](dist/sustaincity/) | Add a second scenario |
+| [Fractal Dive](https://honey-badger-labs.github.io/tg-arcade/fractal-dive/index.html) | [Game source](dist/fractal-dive/) | Profile rendering on mobile |
+| [Star Choir](https://honey-badger-labs.github.io/tg-arcade/star-choir/index.html) | [Game source](dist/star-choir/) | Add a free-play instrument after Duet |
+| [Orbit Rescue](https://honey-badger-labs.github.io/tg-orbit-rescue/) | [tg-orbit-rescue](https://github.com/Honey-Badger-Labs/tg-orbit-rescue) | Make a miss understandable |
+| [Blackout](https://honey-badger-labs.github.io/tg-blackout/) | [tg-blackout](https://github.com/Honey-Badger-Labs/tg-blackout) | Light the clinic |
+| [Quantum Escape](https://honey-badger-labs.github.io/tg-quantum-escape/) | [tg-quantum-escape](https://github.com/Honey-Badger-Labs/tg-quantum-escape) | Preview a mirrored move |
+| [The Council](https://honey-badger-labs.github.io/tg-the-council/) | [tg-the-council](https://github.com/Honey-Badger-Labs/tg-the-council) | Make the pilot remember |
+| [D.O.T. Lost in Time](https://honey-badger-labs.github.io/tg-dot-lost-in-time/) | [tg-dot-lost-in-time](https://github.com/Honey-Badger-Labs/tg-dot-lost-in-time) | Find the fern |
+| [Civilisation 3000](https://honey-badger-labs.github.io/tg-civilisation-3000/) | [tg-civilisation-3000](https://github.com/Honey-Badger-Labs/tg-civilisation-3000) | Give Vera a memory |
+| [The Last Editor](https://honey-badger-labs.github.io/tg-the-last-editor/) | [tg-the-last-editor](https://github.com/Honey-Badger-Labs/tg-the-last-editor) | Explain the morning edition |
+| [Signal Drift](https://honey-badger-labs.github.io/tg-signal-drift/) | [tg-signal-drift](https://github.com/Honey-Badger-Labs/tg-signal-drift) | Explain a failed arrival |
 
 ## Release workflow
 
