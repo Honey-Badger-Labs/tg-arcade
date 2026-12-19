@@ -22,22 +22,48 @@ with TemporaryDirectory() as d, sync_playwright() as pw:
         print(page.url)
         assert not errors,errors
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    # Drive the browser speech events deterministically without sending scripts off-device.
+    page.add_init_script('''window.calls=[]
+    window.localVoices=[]
+    Object.defineProperty(window,'speechSynthesis',{value:{
+      getVoices:()=>localVoices,
+      speak:u=>calls.push(u),cancel:()=>calls.push('stopped')
+    }})
+    Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class {constructor(t){this.text=t}}})''')
     page.goto(base+'/tg-arcade/')
     def tune_in(selector,caption):
         studio=page.locator(selector).first
         def frame(speaker):
-            img=studio.locator('img')
+            img=studio.locator('.film > img')
             assert img.is_visible() and img.evaluate('(i)=>i.decode().then(()=>i.naturalWidth>0)')
+            assert studio.locator('.cut img').evaluate('(i)=>i.decode().then(()=>i.naturalWidth>0)')
             assert speaker in studio.locator('.copy small').inner_text().upper()
         frame('VERA')
-        studio.locator('button').click()
+        studio.locator('#next').click()
         frame('D.O.T.')
         assert caption in studio.locator('p').inner_text()
-        studio.locator('button').click()
+        studio.locator('#next').click()
         frame('VERA')
         check()
     assert page.locator('img[src="studio/pair.webp"]').evaluate('(i)=>i.decode().then(()=>i.naturalWidth>0)')
     page.click('[href*="bay=1"]')
+    desk=page.locator('#news gazette-studio')
+    desk.locator('#listen').click()
+    assert 'No local' in desk.locator('#status').inner_text()
+    page.evaluate("localVoices.push({lang:'en-ZA',localService:true},{lang:'en-GB',localService:true})")
+    desk.locator('#listen').click()
+    assert page.evaluate("calls[0].voice.lang==='en-ZA'")
+    page.evaluate("calls[0].onend()")
+    page.wait_for_function("calls.length===2")
+    assert page.evaluate("calls[1].voice.lang==='en-GB'")
+    desk.locator('#listen').click()
+    assert page.evaluate("calls.at(-1)==='stopped'")
+    page.reload()
+    desk.locator('#ask').click()
+    assert 'Plot 1' in desk.locator('p').inner_text()
+    assert page.evaluate('moves.length===0')
+    desk.locator('#next').click()
+    check()
     tune_in('#news gazette-studio','Naledi')
     for i in range(8):
         page.locator('#plans button').nth(i%5).click()
@@ -61,6 +87,10 @@ with TemporaryDirectory() as d, sync_playwright() as pw:
     page.click('a[href*="tg-civilisation-3000"]')
     check()
     assert page.locator('#brief details svg').first.is_visible()
+    desk=page.locator('#brief gazette-studio').first
+    desk.locator('#ask').click()
+    assert 'wetland' in desk.locator('p').inner_text()
+    desk.locator('#next').click()
     tune_in('#brief gazette-studio','heron feather')
     assert not page.locator('[data-year="2450"]').count()
     for i in range(2):
