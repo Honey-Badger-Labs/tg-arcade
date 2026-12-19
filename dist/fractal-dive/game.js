@@ -1,3 +1,4 @@
+const voyage=Ferry.read(location.hash)
 const $=s=>document.querySelector(s),canvas=$('canvas'),ctx=canvas.getContext('2d')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const log=[
@@ -80,6 +81,17 @@ function status(msg,button,disabled=false){
  $('#action').disabled=disabled
 }
 function show(){
+ if(voyage){
+  cancel()
+  phase='ready';progress=0
+  $('#level').textContent='Night Ferry · 2 / 3'
+  $('#heading').textContent=level?'The reply':'A light in the fog'
+  $('#story').textContent=level?'The captain flashes the last four beats. Echo them to open the channel.':'Your first four projects are blinking on the water. Watch, then repeat the lights in order.'
+  $('#mode').hidden=true
+  $('#score').textContent='Burst '+(level+1)+' of 2 · Replays are free'
+  status('Four lights · Tap or use keys 1–4','Play signal')
+  trace();centre();return
+ }
  cancel()
  phase='ready';progress=0
  $('#level').textContent=free?'Free dive':level===5?'Signal restored':'Signal 0'+(level+1)+' / 05'
@@ -97,6 +109,7 @@ function show(){
  trace();centre()
 }
 function generate(){
+ if(voyage){seq=Ferry.lights(voyage).slice(level*4,level*4+4);perfect=true;return}
  seq=[]
  for(let i=0;i<level+3;i++){
   const choices=[0,1,2,3].filter(n=>n!==seq.at(-1))
@@ -129,6 +142,12 @@ function tap(i){
  flash(i,270);progress++;trace()
  if(progress!==seq.length){$('#msg').textContent=progress+' of '+seq.length+' matched';return}
  phase='passed'
+ if(voyage){
+  $('#score').textContent=level?'Both bursts recovered':'First burst recovered'
+  status(level?'The channel is open!':'A voice answers through the static.',level?'Open Star Choir →':'Listen deeper')
+  ;[0,7,12,16].forEach((n,j)=>note(n,.16+j*.14))
+  return
+ }
  if(perfect)clean++
  $('#score').textContent='Perfect rounds '+clean+' / 5'
  status(perfect?'★ Perfect round!':'Signal restored!',level===4?'Bring D.O.T. home':'Dive deeper')
@@ -164,6 +183,7 @@ $('#action').onclick=()=>{
  if(free)return zoom(2)
  if(level===5){level=clean=0;generate();show();return}
  if(phase!=='passed')return play()
+ if(voyage&&level===1){location.href='../star-choir/index.html#ferry='+voyage;return}
  advance()
  const old=canvas.toDataURL()
  const factor=depths[level]/z

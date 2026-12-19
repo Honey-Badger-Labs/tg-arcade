@@ -1,4 +1,5 @@
-const $=q=>document.querySelector(q),key='sustaincity.1'
+const night=new URLSearchParams(location.search).get('night')==='1'
+const $=q=>document.querySelector(q),key=night?'sustaincity.ferry.1':'sustaincity.1'
 let moves=[],hard=false,selected=0,choice=0,sound=false,audio,bests=[null,null]
 try{
  const saved=JSON.parse(localStorage.getItem(key))
@@ -49,6 +50,9 @@ function draw(built=false){
   b.onclick=()=>{selected=p;draw();$('#map [aria-pressed=true]').focus({preventScroll:true})}
   m.append(b)
  })
+ if(night){
+  $('#route').textContent='Night Ferry · 1 / 3　'+moves.map(([,k])=>['♪','♫','♩','♬','♭'][k]).join(' ')+' · '+(done?'Signal ready. Open Fractal Dive below.':'Each project adds a beat to the harbour beacon. Build eight to guide the ferry home.')
+ }
  $('#news').innerHTML=last?report(last,n-1):'<small>Mayor’s brief · Bay 7</small><p>Build around the central market. Pair wetlands with food forests or solar roofs with repair yards. The white marks show your target.</p>'
  $('#archive').innerHTML=s.reports.map(report).join('')||'Build your first project to start the archive.'
  $('#undo').disabled=!n
@@ -60,8 +64,12 @@ function draw(built=false){
   const weak=stats[s.values.indexOf(s.weakest)],count=s.reports.flatMap(r=>r.pairs).length
   const story=s.stars>=3?'The ferry runs late tonight. The crew have stopped to watch the lights on the bay.':'At the last council meeting, the longest queue is at the '+weak.toLowerCase()+' desk.'
   panel.innerHTML='<small>Tomorrow Gazette · 2058</small><div id="stars">'+'★'.repeat(s.stars)+'☆'.repeat(5-s.stars)+'</div><h2>'+title+'</h2><p>'+story+'</p><h3>'+s.weakest+' points · Best '+bests[i]+'</h3><p>'+count+' neighbourhood links. '+weak+' set your score as the lowest measure. '+(s.stars===5?'You reached the highest rating.': 'Reach '+[30,45,60,70,80][s.stars]+' in every measure for another star.')+'</p><button class="go" id="copy">Copy my Gazette edition</button><p id="result" role="status"></p>'
+  if(night){
+   const code=moves.map(m=>m[1]).join('')
+   panel.insertAdjacentHTML('afterbegin','<small>Bay 7 · 23∶48</small><h2>The ferry missed its turn</h2><p>Fog has swallowed the pier. Naledi lifts her radio. Behind the hiss, the eight notes of your city come back in two short bursts.</p><a class="go" style="display:block;padding:14px;border-radius:12px;margin-bottom:18px" href="../fractal-dive/index.html#ferry='+code+'">Decode in Fractal Dive →</a>')
+  }
   $('#copy').onclick=async()=>{
-   const edition='Tomorrow Gazette · SustainCity 2058 · '+(hard?'Hard':'Standard')+'\n'+title+' · '+s.stars+'/5 stars\n'+stats.map((t,i)=>t+' '+s.values[i]).join(' · ')+'\n'+story+'\n'+s.reports.map((r,j)=>(2051+j)+' · '+r.headline).join('\n')+'\nhttps://tg-arcade.peppylace32.chatgpt.site/sustaincity/index.html'
+   const edition='Tomorrow Gazette · SustainCity 2058 · '+(hard?'Hard':'Standard')+'\n'+title+' · '+s.stars+'/5 stars\n'+stats.map((t,i)=>t+' '+s.values[i]).join(' · ')+'\n'+story+'\n'+s.reports.map((r,j)=>(2051+j)+' · '+r.headline).join('\n')+'\nhttps://honey-badger-labs.github.io/tg-arcade/sustaincity/index.html'+(night?'?night=1':'')
    try{await navigator.clipboard.writeText(edition);$('#result').textContent='Edition copied.'}
    catch{const t=document.createElement('textarea');t.value=edition;$('#result').replaceChildren(t);t.select()}
   }

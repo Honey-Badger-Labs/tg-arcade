@@ -24,6 +24,14 @@ jobs:
           test -s dist/index.html
           test -z "$(find dist -type l -print -quit)"
           for test in *.cjs; do node "$test"; done
+      - name: Play Night Ferry at phone width
+        run: |
+          python3 -m venv "$RUNNER_TEMP/arcade"
+          source "$RUNNER_TEMP/arcade/bin/activate"
+          pip install playwright==1.55.0
+          python -m http.server 8765 --bind 127.0.0.1 --directory dist >/dev/null 2>&1 &
+          trap 'kill $!' EXIT
+          python ferry-mobile.py
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private
         with:
