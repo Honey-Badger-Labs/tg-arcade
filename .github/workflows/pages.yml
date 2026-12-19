@@ -24,7 +24,28 @@ jobs:
           test -s dist/index.html
           test -z "$(find dist -type l -print -quit)"
           for test in *.cjs; do node "$test"; done
-      - name: Play Night Ferry at phone width
+      - uses: actions/checkout@v6
+        with:
+          repository: Honey-Badger-Labs/tg-civilisation-3000
+          ref: 9240898fa7de72db3f5aa79b045b3c56a9dd8c29
+          path: playtest/tg-civilisation-3000
+          persist-credentials: false
+          sparse-checkout: dist
+      - uses: actions/checkout@v6
+        with:
+          repository: Honey-Badger-Labs/tg-the-last-editor
+          ref: 5b8db0d5d590b2bea651d8b86d57f5bae9d1f004
+          path: playtest/tg-the-last-editor
+          persist-credentials: false
+          sparse-checkout: dist
+      - uses: actions/checkout@v6
+        with:
+          repository: Honey-Badger-Labs/tg-the-council
+          ref: 8b29336c2909707b28239e085ab08f573a51b603
+          path: playtest/tg-the-council
+          persist-credentials: false
+          sparse-checkout: dist
+      - name: Play Night Ferry and Bay 7 at phone width
         run: |
           python3 -m venv "$RUNNER_TEMP/arcade"
           source "$RUNNER_TEMP/arcade/bin/activate"
@@ -32,6 +53,7 @@ jobs:
           python -m http.server 8765 --bind 127.0.0.1 --directory dist >/dev/null 2>&1 &
           trap 'kill $!' EXIT
           python ferry-mobile.py
+          python bay-mobile.py
       - uses: actions/upload-pages-artifact@v4
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && !github.event.repository.private
         with:
