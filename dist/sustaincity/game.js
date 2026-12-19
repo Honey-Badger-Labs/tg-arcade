@@ -60,7 +60,7 @@ function draw(built=false){
  if(!longEdition)$('#news').innerHTML=last?report(last,n-1):'<small>Mayor’s brief · Bay 7</small><p>Build around the central market. Pair wetlands with food forests or solar roofs with repair yards. The white marks show your target.</p>'
  if(longEdition){
   const news=$('#news')
-  const id=JSON.stringify(moves)
+  const id=JSON.stringify([moves,selected,hard])
   if(news.dataset.run!==id){
    news.dataset.run=id
    news.replaceChildren(document.createElement('gazette-studio'))

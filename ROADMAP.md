@@ -49,3 +49,6 @@ The phone test uses pinned game snapshots under playtest, outside the Pages arti
 Vera Tomorrow interviews the residents of Bay 7 and D.O.T. reports the actual change in city services. The first plot determines Naledi’s keepsake. Follow the family into the broadcasts in Civilisation 3000. Tune in with the reply button. Sound is optional and uses musical cues. Future work could add recorded performances with subtitles and a transcript.
 
 Artwork comes from Tomorrow Gazette Archive at 26e9090d6a5e93616c08610aeba95b88b8e9763e (the 480px telegraph desk portraits and two-shot). Keep the local WebPs, the shared GazetteStudio class and the pinned phone tests in sync with Civilisation 3000.
+
+### Studio playback
+Listen uses local English speech synthesis on demand. The voices depend on the device. Manual captions always work. Ask D.O.T. opens a contextual sidebar in the dialogue and preserves the line you were on. The listening portraits use the 480px vera-portrait and dot-portrait files from the same public archive. Keep the common GazetteStudio class in sync across both games.
