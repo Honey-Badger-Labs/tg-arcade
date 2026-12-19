@@ -7,7 +7,7 @@ for(const z of depths)for(let palette=0;palette<3;palette++){
 }
 const nodes={},timers=[]
 function element(){return {style:{},classList:{toggle(){}},append(){},replaceChildren(){},width:24,getContext:()=>({putImageData(){}}),toDataURL(){}}}
-const run=vm.createContext({document:{querySelector:s=>nodes[s]??=element(),createElement:element,addEventListener(){}},ImageData:class{},localStorage:{},setInterval(){},setTimeout:f=>timers.push(f),matchMedia:()=>({matches:true}),assert})
+const run=vm.createContext({Ferry:require('./dist/ferry.js'),location:{hash:''},document:{querySelector:s=>nodes[s]??=element(),createElement:element,addEventListener(){}},ImageData:class{},localStorage:{},setInterval(){},setTimeout:f=>timers.push(f),matchMedia:()=>({matches:true}),assert})
 const js=s=>vm.runInContext(s,run)
 for(const src of ['deep.js','game.js'])js(fs.readFileSync(path+src,'utf8'))
 const action=()=>nodes['#action'].onclick()

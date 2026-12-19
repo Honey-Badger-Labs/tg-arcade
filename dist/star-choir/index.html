@@ -37,6 +37,11 @@ p{color:#cccde4;margin:10px 0}
 #ending .row{flex-wrap:wrap}
 [hidden]{display:none!important}
 @media(max-width:760px){main{display:block;max-width:510px}canvas{width:min(100%,32vh);margin:-15px auto -10px}h1{font-size:37px;margin:5px 0}header{padding-block:10px}.track{margin:9px 0;padding:7px}.panel{border-radius:16px}.track button{min-width:36px}.beats{gap:2px}#story{margin-top:6px}.track span{font-size:13px}.track .row{gap:4px}select{font-size:14px;padding-inline:7px}.meta{font-size:12px}}
+#keys .notes{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin:5px 0 10px}
+#keys button{min-width:0;padding:0;border-radius:9px;color:var(--ink);border-color:#ffffff38}
+#keys button[aria-pressed=true]{background:var(--ink);color:#10172c;box-shadow:0 0 12px #fff2}
+#keys button.now{outline:2px solid white;outline-offset:-4px}
+#keys button:focus-visible{outline:3px dashed #ffc053;outline-offset:1px}
 </style>
 <header><a href="https://honey-badger-labs.github.io/">Tomorrow Gazette</a><a href="../">Arcade</a></header>
 <main>
@@ -45,13 +50,18 @@ p{color:#cccde4;margin:10px 0}
 <p id="story"></p></section>
 <section class="panel">
 <nav><select aria-label="Select transmission" id="pick"></select><button id="play" aria-pressed="false">Play sound</button></nav>
-<p>Slide each row until every dot sits inside a ring. The beats wrap around.</p>
+<p id="instructions">Slide each row until every dot sits inside a ring. The beats wrap around.</p>
 <div id="tracks"></div>
+<div id="studio" hidden>
+<div id="keys"></div>
+<div class="controls"><button id="wipe">Clear</button><button id="restore">Restore</button><button id="share">Copy tune</button></div>
+<input hidden readonly id="tune" aria-label="Link to this tune" style="width:100%">
+</div>
 <div class="row"><span class="meta" id="score"></span><span id="best"></span></div>
 <div class="controls"><button id="undo">Undo</button><button id="hint">Hint</button><button id="reset">Reset</button></div>
 <p id="notice" role="status"></p>
 <div id="ending" hidden><b></b><h2></h2><p></p><div class="row"><button class="go" id="next">Next signal</button><button id="repeat">Try again</button></div></div>
 </section>
 </main>
-<script src="patterns.js"></script><script src="game.js"></script>
+<script src="patterns.js"></script><script src="../ferry.js"></script><script src="game.js"></script>
 </html>

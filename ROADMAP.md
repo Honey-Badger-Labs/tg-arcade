@@ -24,8 +24,14 @@ Astronomy and MelodyFlow inspired a playable radio mystery. The player can read 
 
 ## Proposed next task
 
-After Duet, let players improvise on a blank eight-beat grid. Tapping any cell should add or remove a note. Keep the instrument usable muted, support keyboard toggles and return to story mode without changing personal bests.
+Free studio now supports eight beats, keyboard toggles, undo and tune links. Next, test a tempo control with visual pacing on small screens.
 
 ## Later
 
 Feature a release on rotation and test optional cross-game achievements. Preserve anonymous play and avoid coupling game deployments.
+
+## The Night Ferry · first crossover
+
+Start at `sustaincity/index.html?night=1`. The night city has a separate local save. Eight project IDs in a URL fragment drive two four-light Fractal Dive rounds, then become three editable voices in Star Choir. Free studio is also available in the transmission picker. A shared mix contains just three eight-bit masks. No account, tracking or backend is required. Edits last in memory until reload unless you copy a link.
+
+Keep the ordinary saves and puzzle scores isolated. Test with `node ferry-test.cjs` and the mobile workflow in addition to the original game tests. Next, try a second arrangement based on neighbouring buildings and listen on an Android phone before adding more voices.

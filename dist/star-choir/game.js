@@ -17,7 +17,53 @@ names.forEach((name,i)=>{
  })
  $('#tracks').append(el)
 })
+const voyage=Ferry.read(location.hash),shared=Ferry.parse(location.hash)
+const seed=voyage?Ferry.music(voyage):shared||[0,0,0]
+let studio=false,draft=seed.slice()
+pick.add(new Option(voyage?'Night Ferry':shared?'Shared tune':'Free studio',levels.length))
+if(voyage||shared)pick.selectedIndex=levels.length
+names.forEach((name,i)=>{
+ const label=document.createElement('b'),line=document.createElement('div')
+ label.textContent=name
+ line.className='notes'
+ line.style.setProperty('--ink',colors[i])
+ for(let j=0;j<8;j++){
+  const b=document.createElement('button')
+  b.textContent=j+1
+  b.setAttribute('aria-label',name+' beat '+(j+1))
+  b.onclick=()=>{
+   historyStack.push(rows.slice())
+   rows[i]^=1<<j
+   if(sound&&(rows[i]>>j&1))strike([12,7,0][i]+[0,2,4,7,9,7,4,2][j])
+   paint()
+  }
+  line.append(b)
+ }
+ $('#keys').append(label,line)
+})
+function replaceNotes(notes){
+ historyStack.push(rows.slice())
+ rows=notes.slice()
+ paint()
+}
+$('#wipe').onclick=()=>replaceNotes([0,0,0])
+$('#restore').onclick=()=>replaceNotes(seed)
+$('#share').onclick=async()=>{
+ const link=location.href.split('#')[0]+Ferry.encode(rows)
+ try{await navigator.clipboard.writeText(link);$('#notice').textContent='Tune link copied. Send it to a friend.'}
+ catch{const input=$('#tune');input.hidden=false;input.value=link;input.select();$('#notice').textContent='Copy the selected link.'}
+}
 function start(){
+ studio=pick.selectedIndex===levels.length
+ $('#studio').hidden=!studio
+ $('#tracks').hidden=$('#hint').hidden=$('#reset').hidden=studio
+ $('#tune').hidden=true
+ $('#instructions').textContent=studio?'Tap a beat to add or remove a note. Switch transmissions above to play the puzzles.':'Slide each row until every dot sits inside a ring. The beats wrap around.'
+ if(studio){
+  rows=draft.slice();goal=[0,0,0];historyStack=[];beat=7
+  $('#story').textContent=voyage?'Night Ferry · 3 / 3 · The ferry is home. As Naledi steps ashore, the streetlights play your eight projects in order. Turn on sound to hear the city.':shared?'A transmission for you. Make it yours.':'Three orbits. Eight beats. Write your own transmission.'
+  paint();return
+ }
  level=levels[pick.selectedIndex]
  goal=level[1]
  rows=goal.map((m,i)=>shift(m,level[2][i]))
@@ -31,6 +77,16 @@ function start(){
 }
 function beats(mask){return Array.from({length:8},(_,j)=>mask>>j&1?j+1:null).filter(Boolean).join(', ')}
 function paint(){
+ if(studio){
+  draft=rows.slice();won=false;end.hidden=true
+  $('#undo').parentElement.hidden=false
+  $('#undo').disabled=!historyStack.length
+  $('#notice').textContent=$('#best').textContent=''
+  $('#tune').hidden=true
+  $('#score').textContent=rows.reduce((s,m)=>s+m.toString(2).split('1').length-1,0)+' notes · 8 beats'
+  document.querySelectorAll('#keys button').forEach((b,j)=>b.setAttribute('aria-pressed',!!(rows[j>>3]>>(j%8)&1)))
+  draw(performance.now());return
+ }
  won=rows.every((m,i)=>m===goal[i])
  const moves=historyStack.length
  $('#notice').textContent=''
@@ -42,7 +98,7 @@ function paint(){
  })
  $('#score').textContent=moves+' moves · Par '+par
  $('#undo').disabled=!moves
- $('.controls').hidden=won
+ $('#undo').parentElement.hidden=won
  end.hidden=!won
  if(won){
   started=performance.now()
@@ -99,7 +155,7 @@ document.addEventListener('visibilitychange',()=>{
 function tick(){
  if(document.hidden)return
  beat=(beat+1)%8
- document.querySelectorAll('.beats i').forEach((cell,j)=>cell.classList.toggle('now',j%8===beat&&(!calm.matches||sound)))
+ document.querySelectorAll(studio?'#keys button':'.beats i').forEach((cell,j)=>cell.classList.toggle('now',j%8===beat&&(!calm.matches||sound)))
  if(sound)rows.forEach((mask,i)=>{if(mask>>beat&1)strike([12,7,0][i]+[0,2,4,7,9,7,4,2][beat])})
  if(!calm.matches||sound)draw(performance.now())
 }
