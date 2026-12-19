@@ -43,3 +43,9 @@ The featured route uses a separate city save. A completed ordinary city can also
 The bay query consists of version 1, eight project digits in plot order excluding the market, weakest service index and star count. The Last Editor appends its ending index. The Council appends the strongest surviving faction or 3 on failure. Civilisation applies the combined effect on the turn ending in 2100. This is a shareable fictional scenario. Anyone can edit the numbers. Never use this for authenticated achievements.
 
 The phone test uses pinned game snapshots under playtest, outside the Pages artifact. Update their refs when the contract changes. Keep the ordinary game URLs working without any query. Next experiment with letters from the market after 2100.
+
+## The lunch tin · The Citizens of Tomorrow
+
+Vera Tomorrow interviews the residents of Bay 7 and D.O.T. reports the actual change in city services. The first plot determines Naledi’s keepsake. Follow the family into the broadcasts in Civilisation 3000. Tune in with the reply button. Sound is optional and uses musical cues. Future work could add recorded performances with subtitles and a transcript.
+
+Artwork comes from Tomorrow Gazette Archive at 26e9090d6a5e93616c08610aeba95b88b8e9763e (the 480px telegraph desk portraits and two-shot). Keep the local WebPs, the shared GazetteStudio class and the pinned phone tests in sync with Civilisation 3000.
