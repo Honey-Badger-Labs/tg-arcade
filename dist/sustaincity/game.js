@@ -1,5 +1,6 @@
-const night=new URLSearchParams(location.search).get('night')==='1'
-const $=q=>document.querySelector(q),key=night?'sustaincity.ferry.1':'sustaincity.1'
+const longEdition=new URLSearchParams(location.search).get('bay')==='1'
+const night=!longEdition&&new URLSearchParams(location.search).get('night')==='1'
+const $=q=>document.querySelector(q),key=longEdition?'sustaincity.bay.1':night?'sustaincity.ferry.1':'sustaincity.1'
 let moves=[],hard=false,selected=0,choice=0,sound=false,audio,bests=[null,null]
 try{
  const saved=JSON.parse(localStorage.getItem(key))
@@ -53,6 +54,9 @@ function draw(built=false){
  if(night){
   $('#route').textContent='Night Ferry · 1 / 3　'+moves.map(([,k])=>['♪','♫','♩','♬','♭'][k]).join(' ')+' · '+(done?'Signal ready. Open Fractal Dive below.':'Each project adds a beat to the harbour beacon. Build eight to guide the ferry home.')
  }
+ if(longEdition){
+  $('#route').textContent='The Long Edition · 1 / 4 · '+(done?'Your city is ready. Take it to the newsroom below.':'Build eight projects. Your weakest service makes the front page in 2089.')
+ }
  $('#news').innerHTML=last?report(last,n-1):'<small>Mayor’s brief · Bay 7</small><p>Build around the central market. Pair wetlands with food forests or solar roofs with repair yards. The white marks show your target.</p>'
  $('#archive').innerHTML=s.reports.map(report).join('')||'Build your first project to start the archive.'
  $('#undo').disabled=!n
@@ -68,8 +72,12 @@ function draw(built=false){
    const code=moves.map(m=>m[1]).join('')
    panel.insertAdjacentHTML('afterbegin','<small>Bay 7 · 23∶48</small><h2>The ferry missed its turn</h2><p>Fog has swallowed the pier. Naledi lifts her radio. Behind the hiss, the eight notes of your city come back in two short bursts.</p><a class="go" style="display:block;padding:14px;border-radius:12px;margin-bottom:18px" href="../fractal-dive/index.html#ferry='+code+'">Decode in Fractal Dive →</a>')
   }
+  if(!night){
+   const code='1'+s.board.filter(k=>k!==5).join('')+s.values.indexOf(s.weakest)+s.stars
+   panel.insertAdjacentHTML('afterbegin','<small>Bay 7 · Next stop 2089</small><h2>Thirty-one years later</h2><p>'+weak+' makes the front page. Your street plan goes to The Last Editor, then your paper goes to The Council. Their vote reaches Earth in Civilisation 3000.</p><a class="go" style="display:block;padding:14px;border-radius:12px;margin-bottom:18px" href="../../tg-the-last-editor/?bay='+code+'">Take the night shift →</a>')
+  }
   $('#copy').onclick=async()=>{
-   const edition='Tomorrow Gazette · SustainCity 2058 · '+(hard?'Hard':'Standard')+'\n'+title+' · '+s.stars+'/5 stars\n'+stats.map((t,i)=>t+' '+s.values[i]).join(' · ')+'\n'+story+'\n'+s.reports.map((r,j)=>(2051+j)+' · '+r.headline).join('\n')+'\nhttps://honey-badger-labs.github.io/tg-arcade/sustaincity/index.html'+(night?'?night=1':'')
+   const edition='Tomorrow Gazette · SustainCity 2058 · '+(hard?'Hard':'Standard')+'\n'+title+' · '+s.stars+'/5 stars\n'+stats.map((t,i)=>t+' '+s.values[i]).join(' · ')+'\n'+story+'\n'+s.reports.map((r,j)=>(2051+j)+' · '+r.headline).join('\n')+'\nhttps://honey-badger-labs.github.io/tg-arcade/sustaincity/index.html'+(longEdition?'?bay=1':night?'?night=1':'')
    try{await navigator.clipboard.writeText(edition);$('#result').textContent='Edition copied.'}
    catch{const t=document.createElement('textarea');t.value=edition;$('#result').replaceChildren(t);t.select()}
   }

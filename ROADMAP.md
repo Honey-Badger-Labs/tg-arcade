@@ -35,3 +35,11 @@ Feature a release on rotation and test optional cross-game achievements. Preserv
 Start at `sustaincity/index.html?night=1`. The night city has a separate local save. Eight project IDs in a URL fragment drive two four-light Fractal Dive rounds, then become three editable voices in Star Choir. Free studio is also available in the transmission picker. A shared mix contains just three eight-bit masks. No account, tracking or backend is required. Edits last in memory until reload unless you copy a link.
 
 Keep the ordinary saves and puzzle scores isolated. Test with `node ferry-test.cjs` and the mobile workflow in addition to the original game tests. Next, try a second arrangement based on neighbouring buildings and listen on an Android phone before adding more voices.
+
+## Bay 7 · The Long Edition
+
+The featured route uses a separate city save. A completed ordinary city can also launch the story. Keep the Night Ferry route independent. Bookmark each destination for the matching city or edition. Council sessions restart on refresh.
+
+The bay query consists of version 1, eight project digits in plot order excluding the market, weakest service index and star count. The Last Editor appends its ending index. The Council appends the strongest surviving faction or 3 on failure. Civilisation applies the combined effect on the turn ending in 2100. This is a shareable fictional scenario. Anyone can edit the numbers. Never use this for authenticated achievements.
+
+The phone test uses pinned game snapshots under playtest, outside the Pages artifact. Update their refs when the contract changes. Keep the ordinary game URLs working without any query. Next experiment with letters from the market after 2100.
