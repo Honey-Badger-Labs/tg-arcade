@@ -4,7 +4,7 @@ Make the Gazette playable. Each short game should tell a self-contained story. G
 
 ## Live
 
-Eleven games. Eight hosted separately plus Star Choir, Fractal Dive and SustainCity at their own paths in this portal. Genre filters, illustrated covers, random play and three recent distinct games stored locally with a clear control.
+Twelve games. Eight hosted separately plus Rocket Post, Star Choir, Fractal Dive and SustainCity at their own paths in this portal. Genre filters, illustrated covers, random play and three recent distinct games stored locally with a clear control.
 
 ## SustainCity
 
@@ -52,3 +52,7 @@ Artwork comes from Tomorrow Gazette Archive at 26e9090d6a5e93616c08610aeba95b88b
 
 ### Studio playback
 Listen uses local English speech synthesis on demand. The voices depend on the device. Manual captions always work. Ask D.O.T. opens a contextual sidebar in the dialogue and preserves the line you were on. The listening portraits use the 480px vera-portrait and dot-portrait files from the same public archive. Keep the common GazetteStudio class in sync across both games.
+
+### Rocket Post · Gazette radio
+
+The studio's original voices button opens a captioned mini-game. The device reader is separate and reads dynamic story text. Nine local 24 kHz mono WAV excerpts from the Gazette’s Episode 3 TV review mix (Mail by Missile) include Vera and D.O.T.’s approved character voices. Music includes “Waunobe March” by Kevin MacLeod (https://incompetech.com/), edited, CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Keep credits with the game. The time-travel story is fictional. Launches have no timer, no account and no effect on the parent save. Keep RocketPost in sync across both studio scripts.

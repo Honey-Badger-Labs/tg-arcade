@@ -27,7 +27,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: Honey-Badger-Labs/tg-civilisation-3000
-          ref: 1bf1f11a4241c747443c37388817552b26faba4e
+          ref: c6d829eb34ec9be3bbf2f79864c8b56fdbc33fff
           path: playtest/tg-civilisation-3000
           persist-credentials: false
           sparse-checkout: dist
