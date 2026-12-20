@@ -30,7 +30,45 @@ with TemporaryDirectory() as d, sync_playwright() as pw:
       speak:u=>calls.push(u),cancel:()=>calls.push('stopped')
     }})
     Object.defineProperty(window,'SpeechSynthesisUtterance',{value:class {constructor(t){this.text=t}}})''')
+    page.add_init_script("""window.sounds=[]
+    const nativeAudio=window.Audio
+    window.Audio=class extends nativeAudio {constructor(){super();sounds.push(this)}}""")
     page.goto(base+'/tg-arcade/')
+    page.click('a[href="rocket-post/index.html"]')
+    def played(name):
+        page.wait_for_function("name=>sounds.some(a=>a.src.endsWith('/'+name+'.wav')&&a.currentTime>0&&a.duration>1)",arg=name)
+        check()
+    page.click('#panel .gold')
+    played('welcome')
+    page.click('#theme')
+    played('brass')
+    for parcel in range(3):
+        page.click('#panel .gold')
+        played('question')
+        page.locator('.labels button').nth(parcel).click()
+        played('paid')
+        for stage in range(3):
+            if stage==0 and parcel==0:
+                page.click('#launch')
+                played('return')
+            for _ in range(7):
+                coords=page.locator('#sky svg').get_attribute('aria-label').split()
+                if coords[1].rstrip(',')==coords[-1]:break
+                page.click('#left')
+            page.click('#launch')
+            played(['parcel','check','sign'][stage])
+            page.click('#panel .gold')
+        played('bye')
+        assert ('Perfect delivery' if parcel else 'Safe landing') in page.locator('#panel h2').inner_text()
+    page.click('#exit')
+    page.wait_for_url(base+'/tg-arcade/')
+    def radio(desk):
+        desk.locator('#air').click()
+        played('welcome')
+        desk.locator('#exit').click()
+        assert page.evaluate('sounds.every(a=>a.paused)')
+        assert desk.locator('#ask').is_visible()
+
     def tune_in(selector,caption):
         studio=page.locator(selector).first
         def frame(speaker):
@@ -48,6 +86,7 @@ with TemporaryDirectory() as d, sync_playwright() as pw:
     assert page.locator('img[src="studio/pair.webp"]').evaluate('(i)=>i.decode().then(()=>i.naturalWidth>0)')
     page.click('[href*="bay=1"]')
     desk=page.locator('#news gazette-studio')
+    radio(desk)
     desk.locator('#listen').click()
     assert 'No local' in desk.locator('#status').inner_text()
     page.evaluate("localVoices.push({lang:'en-ZA',localService:true},{lang:'en-GB',localService:true})")
@@ -91,6 +130,7 @@ with TemporaryDirectory() as d, sync_playwright() as pw:
     desk.locator('#ask').click()
     assert 'wetland' in desk.locator('p').inner_text()
     desk.locator('#next').click()
+    radio(desk)
     tune_in('#brief gazette-studio','heron feather')
     assert not page.locator('[data-year="2450"]').count()
     for i in range(2):
