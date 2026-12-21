@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Sound library · Tomorrow Gazette</title>
+<style>*{box-sizing:border-box}body{max-width:730px;margin:auto;padding:16px;background:radial-gradient(ellipse at top,#193851,transparent 68%),#080f1d;color:#ffeac4;font:16px/1.45 system-ui}a{color:#8af1db}header,nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}h1{font:normal clamp(34px,7vw,58px) Georgia;margin:22px 0 8px}small{font:600 12px monospace;text-transform:uppercase;letter-spacing:.08em;color:#ffc473}section{position:sticky;top:6px;background:#122437;border:1px solid #a47e4c;padding:12px;border-radius:16px;display:flex;gap:12px;align-items:center}img{width:25%;border-radius:50%}section div{flex:1;min-width:0}audio{width:100%;height:42px}p{color:#cddbe6;margin:8px 0 16px}button{min-height:44px;font:inherit;color:inherit;cursor:pointer;background:#122238;border:1px solid #476175;padding:9px 12px;border-radius:12px;text-align:left}button[aria-pressed=true]{background:#234349;border-color:#71e8d5}button:focus-visible{outline:3px solid #f4bc68}nav{margin:14px 0;gap:5px}nav button{flex:auto;text-align:center;padding:6px}main{display:grid;gap:8px}main button span{display:block}footer{font-size:14px;margin-top:22px}</style>
+<header><a href="../">← Arcade</a><a href="../rocket-post/">Play Rocket Post →</a></header>
+<h1>Sound library</h1><small>Episode 03 · Mail by Missile</small>
+<p>Listen to the original Gazette mix. Select a clip below to hear the voices, music and effects together.</p>
+<section><img src="vera-close.webp" alt=""><div><small id="who">Studio ready</small><p id="line" aria-live="polite">Choose a recording</p><audio controls preload="none"></audio></div></section>
+<nav aria-label="Filter recordings"></nav><main></main>
+<footer>Vera Tomorrow and D.O.T. are AI characters. Edited excerpts include “Waunobe March” by <a href="https://incompetech.com/">Kevin MacLeod</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</footer>
+<script src="catalog.js"></script><script>
+const el=s=>document.querySelector(s),player=el('audio'),clips=GazetteAudio.clips
+let active=''
+function frame(){
+ if(!active)return
+ const [,dot,caption]=clips[active].filter(c=>c[0]<=player.currentTime).at(-1)
+ el('#who').textContent=active==='brass'?'Music':dot?'D.O.T.':'Vera Tomorrow'
+ el('#line').textContent=caption
+ const path=(dot?'dot':'vera')+'-close.webp'
+ if(el('img').getAttribute('src')!==path)el('img').src=path
+}
+player.ontimeupdate=frame
+player.onerror=()=>el('#line').textContent='Audio unavailable. Try another recording.'
+document.addEventListener('visibilitychange',()=>{if(document.hidden)player.pause()})
+for(const [id,lines] of Object.entries(clips)){
+ const b=document.createElement('button')
+ b.id=id
+ b.dataset.tags=id==='brass'?'Music':lines.map(c=>c[1]?'D.O.T.':'Vera').join(' ')
+ b.innerHTML='<small>▶ '+(id==='brass'?'Music':lines.length>1?'Vera + D.O.T.':b.dataset.tags)+'</small><span></span>'
+ b.querySelector('span').textContent=lines.map(c=>c[2]).join(' ')
+ b.onclick=()=>{
+  active=id
+  document.querySelectorAll('main button').forEach(x=>x.setAttribute('aria-pressed',x===b))
+  player.src=GazetteAudio.url(id);frame()
+  player.play().catch(()=>{if(active===id)el('#line').textContent='Press play to listen.'})
+ }
+ el('main').append(b)
+}
+for(const name of ['All','Vera','D.O.T.','Music']){
+ const b=document.createElement('button')
+ b.textContent=name;b.setAttribute('aria-pressed',name==='All')
+ b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-pressed',x===b))
+  document.querySelectorAll('main button').forEach(x=>x.hidden=name!=='All'&&!x.dataset.tags.includes(name))
+ }
+ el('nav').append(b)
+}
+</script></html>
