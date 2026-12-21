@@ -34,6 +34,14 @@ with TemporaryDirectory() as d, sync_playwright() as pw:
     const nativeAudio=window.Audio
     window.Audio=class extends nativeAudio {constructor(){super();sounds.push(this)}}""")
     page.goto(base+'/tg-arcade/')
+    page.click('a[href="studio/index.html"]')
+    assert page.locator('main button').count()==9
+    page.click('#parcel')
+    page.wait_for_function("document.querySelector('audio').currentTime>0")
+    page.get_by_role('button',name='Music',exact=True).click()
+    assert page.locator('main button:visible').count()==1
+    check()
+    page.goto(base+'/tg-arcade/')
     page.click('a[href="rocket-post/index.html"]')
     def played(name):
         page.wait_for_function("name=>sounds.some(a=>a.src.endsWith('/'+name+'.wav')&&a.currentTime>0&&a.duration>1)",arg=name)

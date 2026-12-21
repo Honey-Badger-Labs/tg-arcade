@@ -38,17 +38,7 @@ class RocketPost extends HTMLElement {
   <details><summary>Recording &amp; music credits</summary>Edited from Tomorrow Gazette, Episode 3, Mail by Missile. Original AI character performances by Vera Tomorrow and D.O.T. Music includes “Waunobe March” (edited) by <a href="https://incompetech.com/">Kevin MacLeod</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The time travel story is fiction.</details>
   </div></article>`
   const q=s=>root.querySelector(s),panel=q('#panel'),player=new Audio(),path=this.getAttribute('path')||'../studio/'
-  const clips={
-   welcome:[[0,0,'Good evening, citizens of tomorrow!'],[4.1,1,'♪ D.O.T. connects']],
-   question:[[0,0,'What would you send by rocket?']],
-   paid:[[0,1,'Postage paid.']],
-   parcel:[[0,1,'So… where is my parcel?'],[2.12,0,'Patience, dear. It’s coming by rocket.']],
-   check:[[0,1,'Truth-engine. Checking the post.']],
-   sign:[[0,1,'Signature required.'],[2.05,0,'I’ll sign, dear. From a safe distance.']],
-   return:[[0,1,'Return to sender.']],
-   brass:[[0,0,'♪ Tomorrow Gazette · Brass theme']],
-   bye:[[0,0,'And remember, the future is closer than you think.']]
-  }
+  const clips=GazetteAudio.clips
   let clip='welcome',muted=false,run=0,stage=0,target=0,signal=0,errors=0,steps=0,cargo=0,route=[],last=''
   const labels=['A seed','A letter','A song']
   function frame(){
@@ -71,7 +61,7 @@ class RocketPost extends HTMLElement {
    clip=key;last=''
    q('#warn').textContent=''
    if(muted){frame();return}
-   player.src=path+key+'.wav'
+   player.src=GazetteAudio.url(key)
    frame()
    player.ontimeupdate=frame
    player.play().catch(()=>{
